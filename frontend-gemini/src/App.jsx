@@ -1,0 +1,34 @@
+import DisplayMessages from "./components/DisplayMessages"
+import Navbar from "./components/Navbar"
+import Sidebar from "./components/Sidebar"
+import Login from "./components/Login.jsx"
+import './App.css'
+import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom"
+import Register from "./components/Register.jsx"
+
+function App() {
+
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/login" element={<Login />}/>
+                <Route path="/register" element={<Register />} />
+
+                <Route path="/" element={
+                    <div className="flex h-screen">
+                        <Sidebar />
+                        <div className="w-4/5 p-3">
+                            <Navbar />
+                            <Outlet />
+                        </div>
+                    </div>
+                }>
+                    <Route path="/new-chat" element={<DisplayMessages />} />
+                    <Route path="/:chatId" element={<DisplayMessages />} />
+                </Route>
+            </Routes>
+        </BrowserRouter>
+    )
+}
+
+export default App
